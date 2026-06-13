@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Student Enrollment Management System powered by JsonPowerDB — Login2Explore Internship Project." />
+    <meta name="author" content="Dashwanth Madduri" />
+    <title>EduEnroll | Student Enrollment System</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+
+    <!-- ============================================================
+         TOAST CONTAINER
+    ============================================================ -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" style="z-index:9999"></div>
+
+    <!-- ============================================================
+         LOADING OVERLAY
+    ============================================================ -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-box">
+        <div class="loading-spinner"></div>
+        <p class="loading-label" id="loadingLabel">Connecting to JPDB…</p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         NAVBAR
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg" id="mainNavbar">
+      <div class="container-xl">
+
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          <div class="nav-brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-name">EduEnroll</span>
+            <span class="nav-brand-sub">Powered by JsonPowerDB</span>
+          </div>
+        </a>
+
+        <!-- Toggler -->
+        <button class="navbar-toggler" type="button"
+          data-bs-toggle="collapse" data-bs-target="#navbarContent"
+          aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <!-- Nav Links -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav ms-auto align-items-center gap-1 mt-3 mt-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="#" id="nav-home">
+                <i class="bi bi-house me-1"></i>Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="javascript:void(0)" data-scroll-to="formSection" id="nav-enroll">
+                <i class="bi bi-person-plus me-1"></i>Enroll
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="javascript:void(0)" data-scroll-to="recentSection" id="nav-records">
+                <i class="bi bi-table me-1"></i>Records
+              </a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-primary-outline-nav" href="https://login2explore.com" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-database-fill me-1"></i>JPDB
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- ============================================================
+         PAGE HEADER / HERO
+    ============================================================ -->
+    <header class="page-header">
+      <div class="container-xl">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-7">
+            <div class="header-eyebrow">
+              <i class="bi bi-shield-check-fill me-1"></i>
+              Login2Explore &mdash; JsonPowerDB Internship Project
+            </div>
+            <h1 class="header-title">Student Enrollment<br /><span class="header-title-accent">Management System</span></h1>
+            <p class="header-desc">
+              Real-time, schema-free student data management built on
+              <strong>JsonPowerDB</strong> — the world's fastest multi-model NoSQL database.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a href="javascript:void(0)" data-scroll-to="formSection" class="btn btn-primary-custom">
+                <i class="bi bi-person-plus-fill me-2"></i>Enroll Student
+              </a>
+              <a href="javascript:void(0)" data-scroll-to="recentSection" class="btn btn-outline-custom">
+                <i class="bi bi-table me-2"></i>View Records
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 d-none d-lg-flex justify-content-end">
+            <div class="header-visual">
+              <div class="visual-ring visual-ring-1"></div>
+              <div class="visual-ring visual-ring-2"></div>
+              <div class="visual-ring visual-ring-3"></div>
+              <div class="visual-icon-center">
+                <i class="bi bi-mortarboard-fill"></i>
+              </div>
+              <div class="visual-float float-1"><i class="bi bi-database-fill"></i></div>
+              <div class="visual-float float-2"><i class="bi bi-person-badge-fill"></i></div>
+              <div class="visual-float float-3"><i class="bi bi-shield-lock-fill"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         STATS CARDS
+    ============================================================ -->
+    <section class="stats-section">
+      <div class="container-xl">
+        <div class="row g-4">
+
+          <!-- Card 1: Total Students -->
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card">
+              <div class="stat-card-icon bg-primary-soft">
+                <i class="bi bi-people-fill text-primary"></i>
+              </div>
+              <div class="stat-card-body">
+                <p class="stat-card-label">Total Students</p>
+                <h3 class="stat-card-value" id="statTotalStudents">—</h3>
+                <span class="stat-card-trend" id="statTotalTrend">Loading from database…</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Today's Enrollments -->
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card">
+              <div class="stat-card-icon bg-success-soft">
+                <i class="bi bi-calendar-check-fill text-success"></i>
+              </div>
+              <div class="stat-card-body">
+                <p class="stat-card-label">Today's Enrollments</p>
+                <h3 class="stat-card-value text-success" id="statTodayEnroll">—</h3>
+                <span class="stat-card-trend" id="statTodayTrend">Enrolled today</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: System Status -->
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card">
+              <div class="stat-card-icon bg-warning-soft">
+                <i class="bi bi-activity text-warning" id="sysStatusIcon"></i>
+              </div>
+              <div class="stat-card-body">
+                <p class="stat-card-label">System Status</p>
+                <h3 class="stat-card-value" id="statSystemStatus">Initialising…</h3>
+                <span class="stat-card-trend" id="statSystemTrend">Connecting to server</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MAIN CONTENT — FORM + SIDEBAR
+    ============================================================ -->
+    <section class="main-section" id="formSection">
+      <div class="container-xl">
+        <div class="row g-4 justify-content-center">
+
+          <!-- ─── ENROLLMENT FORM COLUMN ─── -->
+          <div class="col-12 col-xl-8">
+            <div class="form-card">
+
+              <!-- Card Header -->
+              <div class="form-card-header">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="fch-icon">
+                    <i class="bi bi-person-lines-fill"></i>
+                  </div>
+                  <div>
+                    <h2 class="fch-title">Student Enrollment Form</h2>
+                    <p class="fch-desc">Enter Roll-No to search or register a record</p>
+                  </div>
+                </div>
+                <!-- Dynamic Status Badge -->
+                <div class="form-status-badge" id="formStatusBadge">
+                  <span class="status-dot" id="statusDot"></span>
+                  <span id="statusText">Ready</span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="form-card-body">
+                <form id="studentForm" novalidate autocomplete="off">
+
+                  <!-- Roll Number (full width) -->
+                  <div class="mb-4">
+                    <label for="rollNo" class="form-label-custom required">
+                      <i class="bi bi-hash"></i> Roll Number
+                      <span class="pk-tag">Primary Key</span>
+                    </label>
+                    <div class="input-icon-wrap">
+                      <input type="text" class="form-input" id="rollNo" name="rollNo"
+                        placeholder="Enter Roll No and press Tab to search…" required />
+                      <span class="input-suffix-icon"><i class="bi bi-search" id="rollNoIcon"></i></span>
+                    </div>
+                    <div class="form-field-hint">Press Tab or click away after entering Roll-No to search JPDB.</div>
+                    <div class="field-error" id="rollNoError">Roll Number cannot be empty.</div>
+                  </div>
+
+                  <!-- Full Name + Class/Branch -->
+                  <div class="row g-4 mb-4">
+                    <div class="col-12 col-md-7">
+                      <label for="fullName" class="form-label-custom required">
+                        <i class="bi bi-person"></i> Full Name
+                      </label>
+                      <input type="text" class="form-input" id="fullName" name="fullName"
+                        placeholder="Student's full name" disabled required />
+                      <div class="field-error">Full Name cannot be empty.</div>
+                    </div>
+                    <div class="col-12 col-md-5">
+                      <label for="class" class="form-label-custom required">
+                        <i class="bi bi-book"></i> Class / Branch
+                      </label>
+                      <input type="text" class="form-input" id="class" name="class"
+                        placeholder="e.g. CSE, ECE, MBA" disabled required />
+                      <div class="field-error">Class cannot be empty.</div>
+                    </div>
+                  </div>
+
+                  <!-- Date of Birth + Enrollment Date -->
+                  <div class="row g-4 mb-4">
+                    <div class="col-12 col-md-6">
+                      <label for="birthDate" class="form-label-custom required">
+                        <i class="bi bi-calendar-heart"></i> Date of Birth
+                      </label>
+                      <input type="date" class="form-input" id="birthDate" name="birthDate"
+                        disabled required />
+                      <div class="field-error">Date of Birth cannot be empty.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label for="enrollmentDate" class="form-label-custom required">
+                        <i class="bi bi-calendar-check"></i> Enrollment Date
+                      </label>
+                      <input type="date" class="form-input" id="enrollmentDate" name="enrollmentDate"
+                        disabled required />
+                      <div class="field-error">Enrollment Date cannot be empty.</div>
+                    </div>
+                  </div>
+
+                  <!-- Address -->
+                  <div class="mb-4">
+                    <label for="address" class="form-label-custom required">
+                      <i class="bi bi-geo-alt"></i> Address
+                    </label>
+                    <textarea class="form-input" id="address" name="address"
+                      rows="3" placeholder="Enter complete residential address"
+                      disabled required></textarea>
+                    <div class="field-error">Address cannot be empty.</div>
+                  </div>
+
+                  <!-- Divider -->
+                  <div class="form-section-divider"></div>
+
+                  <!-- Action Buttons -->
+                  <div class="form-actions">
+                    <button type="button" class="btn-form btn-form-reset" id="resetBtn" disabled>
+                      <i class="bi bi-arrow-counterclockwise"></i>
+                      <span>Reset</span>
+                    </button>
+                    <div class="d-flex gap-3 flex-wrap">
+                      <button type="button" class="btn-form btn-form-save" id="saveBtn" disabled>
+                        <i class="bi bi-floppy-fill"></i>
+                        <span>Save Record</span>
+                      </button>
+                      <button type="button" class="btn-form btn-form-update" id="updateBtn" disabled>
+                        <i class="bi bi-pencil-square"></i>
+                        <span>Update Record</span>
+                      </button>
+                    </div>
+                  </div>
+
+                </form>
+              </div>
+              <!-- /Card Body -->
+            </div>
+            <!-- /Form Card -->
+          </div>
+
+          <!-- ─── INFO SIDEBAR ─── -->
+          <div class="col-12 col-xl-4">
+
+            <!-- Quick Info Card -->
+            <div class="sidebar-card mb-4">
+              <div class="sidebar-card-header">
+                <i class="bi bi-info-circle-fill me-2"></i>How It Works
+              </div>
+              <div class="sidebar-card-body">
+                <div class="how-step">
+                  <div class="step-num">1</div>
+                  <div>
+                    <strong>Enter Roll-No</strong>
+                    <p>Press Tab to search JPDB for the student record.</p>
+                  </div>
+                </div>
+                <div class="how-step">
+                  <div class="step-num">2</div>
+                  <div>
+                    <strong>New Student?</strong>
+                    <p>Fill in all fields and click <em>Save Record</em>.</p>
+                  </div>
+                </div>
+                <div class="how-step">
+                  <div class="step-num">3</div>
+                  <div>
+                    <strong>Existing Student?</strong>
+                    <p>Fields auto-fill. Edit and click <em>Update Record</em>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Enrollment Overview Card -->
+            <div class="sidebar-card">
+              <div class="sidebar-card-header">
+                <i class="bi bi-bar-chart-line-fill me-2"></i>Enrollment Overview
+              </div>
+              <div class="sidebar-card-body">
+                <div class="db-info-row">
+                  <span class="db-info-key">Total Enrolled</span>
+                  <span class="db-info-val" id="sidebarTotal">—</span>
+                </div>
+                <div class="db-info-row">
+                  <span class="db-info-key">Enrolled Today</span>
+                  <span class="db-info-val" id="sidebarToday">—</span>
+                </div>
+                <div class="db-info-row">
+                  <span class="db-info-key">System Status</span>
+                  <span class="db-info-val" id="sidebarStatus">Connecting…</span>
+                </div>
+                <div class="db-info-row">
+                  <span class="db-info-key">Last Updated</span>
+                  <span class="db-info-val" id="sidebarLastUpdated">—</span>
+                </div>
+                <div class="db-info-row">
+                  <span class="db-info-key">Today's Date</span>
+                  <span class="db-info-val" id="sidebarDate">—</span>
+                </div>
+                <button type="button" class="btn-db-link mt-3" id="refreshTableBtn">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Refresh Records
+                </button>
+              </div>
+            </div>
+
+          </div>
+          <!-- /Sidebar -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         RECENT STUDENTS TABLE
+    ============================================================ -->
+    <section class="recent-section" id="recentSection">
+      <div class="container-xl">
+
+        <!-- Section Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="section-title"><i class="bi bi-people me-2"></i>All Enrolled Students</h2>
+            <p class="section-subtitle">All student records loaded from the database</p>
+          </div>
+          <div class="d-flex gap-3 align-items-center">
+            <div class="table-search-wrap">
+              <i class="bi bi-search table-search-icon"></i>
+              <input type="text" class="table-search-input" id="tableSearchInput" placeholder="Search records…" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="recentTable">
+              <thead>
+                <tr>
+                  <th><i class="bi bi-hash me-1"></i>Roll-No</th>
+                  <th><i class="bi bi-person me-1"></i>Full Name</th>
+                  <th><i class="bi bi-book me-1"></i>Class</th>
+                  <th><i class="bi bi-calendar-check me-1"></i>Enrollment Date</th>
+                  <th><i class="bi bi-tag me-1"></i>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentTableBody">
+                <!-- Populated by JS -->
+                <tr id="emptyRow">
+                  <td colspan="5" class="empty-table-row">
+                    <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                    No records yet — save or update a student to see them here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Table Footer -->
+          <div class="table-footer">
+            <span class="table-count" id="tableCount">0 students</span>
+            <span class="table-note" id="tableLastSync">Fetching from database…</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHY JPDB SECTION
+    ============================================================ -->
+    <section class="why-section">
+      <div class="container-xl">
+        <div class="text-center mb-5">
+          <span class="section-eyebrow">Technology</span>
+          <h2 class="section-heading">Why JsonPowerDB?</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div class="why-card">
+              <div class="why-icon bg-primary-soft">
+                <i class="bi bi-lightning-charge-fill text-primary"></i>
+              </div>
+              <h3 class="why-title">Multi-Model NoSQL</h3>
+              <p class="why-text">Supports Document DB, Key-Value, REST API, GeoSpatial, and Time Series — all in one lightweight engine.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="why-card">
+              <div class="why-icon bg-success-soft">
+                <i class="bi bi-code-slash text-success"></i>
+              </div>
+              <h3 class="why-title">Minimal Coding</h3>
+              <p class="why-text">JPDB's REST API and JS commons library reduce backend code to near zero, accelerating development cycles.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="why-card">
+              <div class="why-icon bg-warning-soft">
+                <i class="bi bi-shield-check-fill text-warning"></i>
+              </div>
+              <h3 class="why-title">Secure Token Auth</h3>
+              <p class="why-text">Every API request is authenticated via a connection token — no username/password in the frontend code.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="site-footer">
+      <div class="container-xl">
+        <div class="row align-items-center gy-3">
+          <div class="col-12 col-md-4">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-mortarboard-fill footer-logo"></i>
+              <div>
+                <div class="footer-brand">EduEnroll</div>
+                <div class="footer-sub">Student Enrollment — JsonPowerDB</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4 text-md-center">
+            <span class="footer-db-tag">
+              <i class="bi bi-mortarboard-fill me-1"></i>Student Enrollment &nbsp;|&nbsp; Management System
+            </span>
+          </div>
+          <div class="col-12 col-md-4 text-md-end">
+            <div class="footer-credit">
+              Built by <strong>Dashwanth Madduri</strong><br />
+              <span class="footer-intern">Login2Explore Internship Project</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="text-center footer-copy">
+          &copy; 2026 EduEnroll &mdash; Powered by
+          <a href="https://login2explore.com" target="_blank" rel="noopener noreferrer">JsonPowerDB</a>.
+          All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+         SCRIPTS
+    ============================================================ -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://login2explore.com/jpdb/resources/js/0.0.3/jpdb-commons.js"></script>
+    <script src="js/student.js"></script>
+
+    <!-- Scroll handler: avoids file:// security-origin warning from href="#id" -->
+    <script>
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest("[data-scroll-to]");
+        if (!el) return;
+        e.preventDefault();
+        var target = document.getElementById(el.getAttribute("data-scroll-to"));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    </script>
+  </body>
+</html>
