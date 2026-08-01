@@ -120,17 +120,16 @@ Student-Enrollment-Management-System-JPDB/
 ```
 
 ---
-
 ## 📸 Screenshots
 
 ### 1. Home Dashboard
-![Home Dashboard](/screenshots/dashboard.png)
+![Home Dashboard](css/Screenshots/home.png)
 
 ### 2. Student Enrollment Form
-![Student Enrollment Form](/screenshots/enrollment-form.png)
+![Student Enrollment Form](css/Screenshots/form.png)
 
 ### 3. Student Records
-![Student Records](/screenshots/student-records.png)
+![Student Records](css/Screenshots/records.png)
 
 ---
 
